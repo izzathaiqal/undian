@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undian Nombor Gallery CIAST 2025</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #e6f0fa; /* biru lembut CIAST */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+  .container {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    width: 380px;
+    text-align: center;
+  }
+  h1 {
+    color: #003366; /* biru gelap CIAST */
+    margin-bottom: 20px;
+  }
+  input[type="text"] {
+    width: 80%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-bottom: 15px;
+    font-size: 16px;
+  }
+  button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background: #ff6600; /* oren CIAST */
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  button:hover {
+    transform: scale(1.05);
+  }
+  .card-container {
+    margin-top: 25px;
+    perspective: 1000px;
+  }
+  .card {
+    width: 250px;
+    height: 120px;
+    margin: 0 auto;
+    border-radius: 12px;
+    background: #003366; /* biru gelap */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    font-weight: bold;
+    transform-style: preserve-3d;
+    transition: transform 0.8s;
+    cursor: pointer;
+  }
+  .card.flipped {
+    transform: rotateY(180deg);
+  }
+  .card .front, .card .back {
+    position: absolute;
+    width: 250px;
+    height: 120px;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .card .back {
+    background: #ff6600; /* oren CIAST */
+    transform: rotateY(180deg);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Undian Nombor Gallery CIAST 2025</h1>
+  <input type="text" id="nameInput" placeholder="Masukkan nama anda">
+  <br>
+  <button onclick="assignNumber()">Dapatkan Nombor & Model Fon</button>
+  <div class="card-container">
+    <div class="card" id="resultCard">
+      <div class="front">Klik butang untuk flip</div>
+      <div class="back" id="cardBack">Nombor + Model Fon</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const participants = [
+    { name: "WANIE", original: 1, phone: "Ip 16plus" },
+    { name: "AMIR KIMI", original: 2, phone: "iphone 13" },
+    { name: "SAIYYIDAH ANNURDINI BINTI MUHAMMAD JASRI", original: 3, phone: "Iphone 11 pro" },
+    { name: "SYAMIR KOKOOT", original: 4, phone: "IP 15 PRO MAX" },
+    { name: "HAZIQAH", original: 5, phone: "IPHONE 16 PLUS" },
+    { name: "IZYAN SYANTIK", original: 6, phone: "iphone 14" },
+    { name: "DILA", original: 7, phone: "ip 11 pro max" },
+    { name: "FAZLIANA", original: 8, phone: "iphone 11" },
+    { name: "NASIR", original: 9, phone: "VIVO S1 PRO" },
+    { name: "NUR FATIN IZZATI BINTI ZOLKIFLI", original: 10, phone: "Xiomi 12" },
+    { name: "MYLIA", original: 11, phone: "IPHONE 13" },
+    { name: "ATHIRAH", original: 12, phone: "iphone 11" },
+    { name: "WAN MUHAMMAD NOORMUHAIMIN BIN WAN NOORASROMEI", original: 13, phone: "Redmi note 14 pro 5g" },
+    { name: "DIDIL", original: 14, phone: "red note 9" },
+    { name: "IJATT", original: 15, phone: "Ip 13 Pro Max" },
+    { name: "NABILAHNADIHAH", original: 16, phone: "IPHONE 12 PRO MAX" },
+    { name: "MUHAMMAD ASYRAF BIN BAHAROM", original: 17, phone: "Iphone 13" },
+    { name: "KOSONG 1", original: 18, phone: "Model Fon 18" },
+    { name: "KOSONG 2", original: 19, phone: "Model Fon 19" },
+    { name: "KOSONG 3", original: 20, phone: "Model Fon 20" }
+  ];
+
+  let assignedNumbers = {};
+
+  function getRandomNumber(exclude, taken) {
+    const available = Array.from({length: 20}, (_, i) => i + 1)
+      .filter(n => !taken.includes(n) && n !== exclude);
+    if (available.length === 0) return null;
+    return available[Math.floor(Math.random() * available.length)];
+  }
+
+  function assignNumber() {
+    const nameInput = document.getElementById("nameInput").value.trim().toUpperCase();
+    const person = participants.find(p => p.name.toUpperCase() === nameInput);
+    const card = document.getElementById("resultCard");
+    const cardBack = document.getElementById("cardBack");
+
+    if(!person){
+      cardBack.textContent = "Nama tidak dijumpai. Semak ejaan.";
+      card.classList.add("flipped");
+      return;
+    }
+
+    if(assignedNumbers[nameInput]){
+      cardBack.textContent = `Anda sudah mendapat nombor: ${assignedNumbers[nameInput].number} + ${assignedNumbers[nameInput].phone}`;
+      card.classList.add("flipped");
+      return;
+    }
+
+    const taken = Object.values(assignedNumbers).map(a => a.number);
+    const newNumber = getRandomNumber(person.original, taken);
+
+    if(newNumber === null){
+      cardBack.textContent = "Tiada nombor tersedia untuk anda. Hubungi admin.";
+      card.classList.add("flipped");
+      return;
+    }
+
+    // Dapatkan model fon secara rawak dari senarai (elak nombor asal)
+    const remainingPhones = participants.map(p => p.phone);
+    const phoneIndex = Math.floor(Math.random() * remainingPhones.length);
+    const phoneAssigned = remainingPhones[phoneIndex];
+
+    assignedNumbers[nameInput] = { number: newNumber, phone: phoneAssigned };
+
+    cardBack.textContent = `Nombor anda: ${newNumber}\nModel Fon: ${phoneAssigned}`;
+    card.classList.remove("flipped");
+    setTimeout(() => card.classList.add("flipped"), 100); // animasi flip
+  }
+</script>
+
+</body>
+</html>
